@@ -6,17 +6,20 @@ aws_region = "us-east-1"
 
 # Cluster Configuration
 cluster_name       = "gitops-finops-dev"
-kubernetes_version = "1.28"
+kubernetes_version = "1.31"  # Cluster auto-upgraded from 1.28
 
 # VPC Configuration
 vpc_cidr                = "10.0.0.0/16"
 availability_zone_count = 2
 
-# Node Group Configuration
+# Node Group Configuration - MIGRATED TO AL2023
+# AL2 Node Group: DELETED (deprecated, support ends Nov 2025)
+
+# AL2023 Node Group Configuration (Active)
 node_instance_types = ["t3.medium"]
-node_desired_size   = 2
-node_min_size       = 1
-node_max_size       = 3
+al2023_node_desired_size = 2
+al2023_node_min_size     = 1
+al2023_node_max_size     = 3
 
 # Security - restrict to your IP for production use
 cluster_endpoint_public_access_cidrs = ["0.0.0.0/0"]

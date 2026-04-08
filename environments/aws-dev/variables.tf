@@ -38,20 +38,23 @@ variable "node_instance_types" {
   default     = ["t3.medium"]
 }
 
-variable "node_desired_size" {
-  description = "Desired number of nodes"
+# AL2023 Node Group Configuration
+# NOTE: Migrated from deprecated Amazon Linux 2 (AL2)
+# AWS AL2 support ends Nov 26, 2025
+variable "al2023_node_desired_size" {
+  description = "Desired number of AL2023 nodes"
   type        = number
   default     = 2
 }
 
-variable "node_min_size" {
-  description = "Minimum number of nodes"
+variable "al2023_node_min_size" {
+  description = "Minimum number of AL2023 nodes"
   type        = number
   default     = 1
 }
 
-variable "node_max_size" {
-  description = "Maximum number of nodes"
+variable "al2023_node_max_size" {
+  description = "Maximum number of AL2023 nodes"
   type        = number
   default     = 3
 }

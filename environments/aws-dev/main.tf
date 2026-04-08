@@ -63,22 +63,29 @@ module "aws_eks_cluster" {
   cluster_log_retention_days   = var.cluster_log_retention_days
 
   eks_managed_node_groups = {
-    default = {
-      name           = "default-node-group"
+    # AL2023 Node Group (Migrated from deprecated AL2)
+    # AWS AL2 support ends Nov 26, 2025
+    al2023 = {
+      name           = "al2023-node-group"
       instance_types = var.node_instance_types
-      
+      ami_type       = "AL2023_x86_64_STANDARD"  # Amazon Linux 2023
+
       scaling_config = {
-        desired_size = var.node_desired_size
-        min_size     = var.node_min_size
-        max_size     = var.node_max_size
+        desired_size = var.al2023_node_desired_size
+        min_size     = var.al2023_node_min_size
+        max_size     = var.al2023_node_max_size
       }
 
       labels = {
         workload = "general"
         environment = var.environment
+        ami-type = "al2023"
       }
 
-      tags = module.common_tags.all_tags
+      tags = merge(module.common_tags.all_tags, {
+        ami-type  = "al2023"
+        note      = "Migrated from deprecated AL2"
+      })
     }
   }
 
